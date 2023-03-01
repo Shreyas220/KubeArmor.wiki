@@ -1,7 +1,34 @@
+# Benchmarking data 
+### Config 
+- Node: 4
+- Platform - AKS
+- Workload -> [Sock-shop](https://github.com/microservices-demo/microservices-demo)
+- replica: 1 
+- Tool -> Apache-bench (request at front-end service)
+- Vm: DS_v2
+
+Vm | CPU | Ram | Max IOPS | Temp Storage
+-- | -- | -- | -- | --
+DS2_v2 | 2 | 7 | 8 | 6400
+
+
+
+
+
+## Without Kubearmor
+### Average
+
+Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+no kubearmor | 50000 | 5000 | - | - | 2205.502 | 0.4534 | 0 | 401.1 | 287.3333333
+
+<details>
+  <summary>Readings</summary>
 
 Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 no kubearmor | 50000 | 5000 | - | - | 2246.79 | 0.445 | 0 | 380 | 239
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
 no kubearmor | 50000 | 5000 | - | - | 2187.22 | 0.457 | 0 | 378 | 358
 no kubearmor | 50000 | 5000 | - | - | 2244.16 | 0.446 | 0 | 451 | 258
 no kubearmor | 50000 | 5000 | - | - | 2213.37 | 0.452 | 0 | 351 | 304
@@ -13,8 +40,19 @@ no kubearmor | 50000 | 5000 | - | - | 2206.41 | 0.453 | 0 | 385 | 278
 no kubearmor | 50000 | 5000 | - | - | 2242.07 | 0.446 | 0 | 414 | 318
 Average |   |   |   |   | 2205.502 | 0.4534 | 0 | 401.1 | 287.3333333
 
-***
 
+</details>
+
+
+## With Kubearmor
+### Average 
+Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+with kubearmor | 50000 | 5000 | 144.7142857 | 109.9 | 2152.563 | 0.4645 | 0 | 456.4 | 394
+
+
+<details>
+  <summary>Readings</summary>
 
 Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -28,10 +66,22 @@ with kubearmor | 500000 | 5000 | 164 | 112 | 2160.88 | 0.463 | 0 | 430 | 331
 with kubearmor | 500000 | 5000 | 146 | 110 | 2112.76 | 0.473 | 0 | 453 | 450
 with kubearmor | 500000 | 5000 | 131 | 106 | 2162.98 | 0.462 | 0 | 420 | 364
 with kubearmor | 500000 | 5000 | 138 | 109 | 2154.56 | 0.464 | 0 | 440 | 378
-********Average |   |   | 144.7142857 | 109.9 | 2152.563 | 0.4645 | 0 | 456.4 | 394********
+Average |   |   | 144.7142857 | 109.9 | 2152.563 | 0.4645 | 0 | 456.4 | 394
+</details>
 
 ***
 
+
+## Kubearmor with discovered Policy Applied 
+### Average 
+
+Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+with Policy |  50000 | 5000   | 141.2 | 111.9 | 2169.358 | 0.4609 | 0 | 438.2 | 435.1
+
+
+<details>
+  <summary>Readings</summary>
 
 Scenario  | Requests | Concurrent Requests | Kubearmor CPU (m) | Kubearmor Memory (Mi) | Throughput (req/s) | Average time per req. (ms) | # Failed requests | Micro-service CPU (m) | Micro-service Memory (Mi)
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -47,3 +97,4 @@ with Policy | 500000 | 5000 | 129 | 114 | 2178.07 | 0.459 | 0 | 424 | 435
 with Policy | 500000 | 5000 | 140 | 112 | 2150.04 | 0.465 | 0 | 445 | 386
 Average |   |   | 141.2 | 111.9 | 2169.358 | 0.4609 | 0 | 438.2 | 435.1
 
+</details>

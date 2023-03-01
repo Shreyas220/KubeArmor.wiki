@@ -7,9 +7,11 @@
 - Tool -> Apache-bench (request at front-end service)
 - Vm: DS_v2
 
-Vm | CPU | Ram | Max IOPS | Temp Storage
+
+Vm | CPU | Ram | Data disks | Temp Storage
 -- | -- | -- | -- | --
-DS2_v2 | 2 | 7 | 8 | 6400
+DS2_v2 | 2 | 7 GiB | 8 | 14 GiB
+
 
 
 
